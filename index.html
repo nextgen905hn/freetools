@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Online Tools for College Students | Academic Success Hub</title>
+    <meta name="description" content="Discover the best free online tools for college students, including academic tracking, productivity, and career planning tools.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0a0f;
+            --primary-accent: #00d2ff;
+            --secondary-accent: #7000ff;
+            --text-color: #f0f0f5;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+            --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-accent);
+            border-radius: 10px;
+        }
+
+        /* Shared Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 100px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-smooth);
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            border-color: var(--primary-accent);
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        h1, h2, h3 {
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at center, rgba(112, 0, 255, 0.15) 0%, transparent 70%);
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(0.4) saturate(1.2);
+            animation: slowZoom 20s infinite alternate linear;
+        }
+
+        @keyframes slowZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 20px rgba(0, 210, 255, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 30px rgba(0, 210, 255, 0.5);
+        }
+
+        /* Category Sections */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .category-header h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .tool-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary-accent);
+            font-size: 1.5rem;
+        }
+
+        /* Backlink Style */
+        .backlink {
+            color: var(--primary-accent);
+            text-decoration: none;
+            position: relative;
+            font-weight: 600;
+        }
+
+        .backlink::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background: var(--primary-accent);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+
+        .backlink:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Floating Animation */
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translatey(0px); }
+            50% { transform: translatey(-20px); }
+            100% { transform: translatey(0px); }
+        }
+
+        /* Why Right Tools Section */
+        .benefits-section {
+            background: linear-gradient(180deg, var(--bg-color) 0%, #150030 100%);
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Animations for individual elements */
+        .reveal-left { transform: translateX(-50px); opacity: 0; }
+        .reveal-right { transform: translateX(50px); opacity: 0; }
+        .reveal-active { transform: translateX(0); opacity: 1; }
+
+        @media (max-width: 768px) {
+            .section { padding: 60px 0; }
+            .hero h1 { font-size: 3rem; }
+            .category-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <img src="C:/Users/SAAD/.gemini/antigravity/brain/9510159c-998d-4df8-8a29-63a58f9757d0/hero_background_antigravity_1766721147871.png" alt="Antigravity Student Tools Background" class="hero-image">
+        <div class="container hero-content">
+            <h1 class="floating">Free Tools Every <span class="gradient-text">College Student</span> Should Use</h1>
+            <p>Elevate your academic journey with our curated selection of powerful, free online tools designed to streamline your studies, boost productivity, and plan your career.</p>
+            <a href="#academic" class="cta-button">Explore Tools</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Academic Tools Section -->
+        <section id="academic" class="section">
+            <div class="container">
+                <div class="category-header">
+                    <h2>Academic <span class="gradient-text">Excellence</span></h2>
+                    <p>Advanced tracking tools to keep your grades on point.</p>
+                </div>
+                <div class="category-grid">
+                    <div class="glass-card">
+                        <div class="tool-icon">📊</div>
+                        <h3>CGPA Tracking</h3>
+                        <p>Managing your grades effectively is crucial for academic success. You can use this <a href="https://cgpahub.com" class="backlink">free CGPA calculation tool</a> from CGPA Hub to track your progress effortlessly and calculate your future goals.</p>
+                    </div>
+                    <div class="glass-card">
+                        <div class="tool-icon">🧮</div>
+                        <h3>Grade Calculation</h3>
+                        <p>Understand the weight of each assignment. Use calculators to simulate final exam scores needed for your target grade.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Productivity Tools Section -->
+        <section id="productivity" class="section">
+            <div class="container">
+                <div class="category-header">
+                    <h2>Peak <span class="gradient-text">Productivity</span></h2>
+                    <p>Organize your life and conquer your syllabus.</p>
+                </div>
+                <div class="category-grid">
+                    <div class="glass-card">
+                        <div class="tool-icon">📝</div>
+                        <h3>Notion</h3>
+                        <p>The all-in-one workspace for notes, tasks, and wikis. Perfect for organizing lecture notes and project plans.</p>
+                    </div>
+                    <div class="glass-card">
+                        <div class="tool-icon">⏱️</div>
+                        <h3>Forest</h3>
+                        <p>Stay focused with a gamified Pomodoro timer. Plant virtual trees while you work and grow your focus forest.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Career Planning Section -->
+        <section id="career" class="section">
+            <div class="container">
+                <div class="category-header">
+                    <h2>Career <span class="gradient-text">Launchpad</span></h2>
+                    <p>Prepare for the professional world before you graduate.</p>
+                </div>
+                <div class="category-grid">
+                    <div class="glass-card">
+                        <div class="tool-icon">👤</div>
+                        <h3>LinkedIn Optimization</h3>
+                        <p>Build a professional profile that gets noticed. Use free headline generators and resume analysis tools to stand out.</p>
+                    </div>
+                    <div class="glass-card">
+                        <div class="tool-icon">💼</div>
+                        <h3>Handshake</h3>
+                        <p>The premier platform for college students to find internships and entry-level jobs tailored to their major.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Tools Matter Section -->
+        <section class="section benefits-section">
+            <div class="container">
+                <div class="glass-card" style="text-align: center;">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">Why choosing the <span class="gradient-text">right tools</span> matters</h2>
+                    <p style="font-size: 1.1rem; max-width: 800px; margin: 0 auto;">Using specialized tools isn't just about convenience—it's about cognitive load reduction. When you automate grade tracking or organization, you free up mental energy for actual learning. Students who utilize digital toolkits often report lower stress levels and higher GPA consistency due to better time management and visibility of their academic standings.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Student Success Portal. All rights reserved.</p>
+            <p style="margin-top: 1rem; font-style: italic;">Disclaimer: The tools mentioned are recommendations for educational purposes. We are not affiliated with third-party software unless explicitly stated.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for Reveal Effects
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth Scroll for CTA
+        document.querySelector('.cta-button').addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            document.querySelector(targetId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+
+        // Subtle Parallax for Glass Cards
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.glass-card');
+            const x = e.clientX / window.innerWidth - 0.5;
+            const y = e.clientY / window.innerHeight - 0.5;
+
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                // Only animate if in viewport
+                if(rect.top < window.innerHeight && rect.bottom > 0) {
+                    card.style.transform = `translate(${x * 10}px, ${y * 10}px) translateY(${card.classList.contains('floating') ? '-20px' : '0'})`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
